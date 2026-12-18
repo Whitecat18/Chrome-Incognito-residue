@@ -1,0 +1,26 @@
+[package]
+name = "poc-explorer"
+version = "0.1.0"
+edition = "2021"
+description = "Recover Chrome incognito traces (page titles + URLs) from Windows process memory"
+publish = false
+authors = ["@5mukx", "Smukx E"]
+
+[dependencies]
+windows = { version = "0.101.0", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Wdk_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Console",
+    "Win32_System_WindowsProgramming",
+    "Win32_System_Memory",
+    "Win32_System_Diagnostics_ToolHelp",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
